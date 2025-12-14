@@ -1,0 +1,876 @@
+{
+	"info": {
+		"_postman_id": "geok-api-collection-2024",
+		"name": "Geok API - Gestion de Vente",
+		"description": "Collection complète pour tester l'API REST modulaire de gestion de vente (Produits, Fournisseurs, Approvisionnements, Commandes, Stock)",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:8080",
+			"type": "default"
+		}
+	],
+	"item": [
+		{
+			"name": "Products",
+			"item": [
+				{
+					"name": "Get All Products",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/products",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "products"]
+						}
+					}
+				},
+				{
+					"name": "Get Product by ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/products/1",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "products", "1"]
+						}
+					}
+				},
+				{
+					"name": "Get Product by SKU",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/products/sku/SKU001",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "products", "sku", "SKU001"]
+						}
+					}
+				},
+				{
+					"name": "Get Products by Category",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/products/category/Electronics",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "products", "category", "Electronics"]
+						}
+					}
+				},
+				{
+					"name": "Search Products by Name",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/products/search?name=laptop",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "products", "search"],
+							"query": [
+								{
+									"key": "name",
+									"value": "laptop"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Create Product",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Laptop HP EliteBook\",\n  \"description\": \"Ordinateur portable professionnel 15 pouces\",\n  \"sku\": \"SKU001\",\n  \"price\": 899.99,\n  \"supplierId\": 1,\n  \"category\": \"Electronics\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/products",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "products"]
+						}
+					}
+				},
+				{
+					"name": "Update Product",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Laptop HP EliteBook - Updated\",\n  \"description\": \"Ordinateur portable professionnel 15 pouces - Nouvelle version\",\n  \"sku\": \"SKU001\",\n  \"price\": 799.99,\n  \"supplierId\": 1,\n  \"category\": \"Electronics\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/products/1",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "products", "1"]
+						}
+					}
+				},
+				{
+					"name": "Delete Product",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/products/1",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "products", "1"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Suppliers",
+			"item": [
+				{
+					"name": "Get All Suppliers",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/suppliers",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "suppliers"]
+						}
+					}
+				},
+				{
+					"name": "Get Supplier by ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/suppliers/1",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "suppliers", "1"]
+						}
+					}
+				},
+				{
+					"name": "Get Active Suppliers",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/suppliers/active",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "suppliers", "active"]
+						}
+					}
+				},
+				{
+					"name": "Search Suppliers by Name",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/suppliers/search?name=TechSupply",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "suppliers", "search"],
+							"query": [
+								{
+									"key": "name",
+									"value": "TechSupply"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Create Supplier",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"TechSupply Inc.\",\n  \"email\": \"contact@techsupply.com\",\n  \"phone\": \"+1234567890\",\n  \"address\": \"123 Tech Street, Silicon Valley\",\n  \"country\": \"USA\",\n  \"contactPerson\": \"John Doe\",\n  \"notes\": \"Fournisseur principal pour électronique\",\n  \"status\": \"ACTIVE\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/suppliers",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "suppliers"]
+						}
+					}
+				},
+				{
+					"name": "Update Supplier",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"TechSupply Inc. - Updated\",\n  \"email\": \"contact@techsupply.com\",\n  \"phone\": \"+1234567890\",\n  \"address\": \"456 New Tech Avenue, Silicon Valley\",\n  \"country\": \"USA\",\n  \"contactPerson\": \"Jane Smith\",\n  \"notes\": \"Fournisseur principal pour électronique - Nouvelle adresse\",\n  \"status\": \"ACTIVE\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/suppliers/1",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "suppliers", "1"]
+						}
+					}
+				},
+				{
+					"name": "Delete Supplier",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/suppliers/1",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "suppliers", "1"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Inventory",
+			"item": [
+				{
+					"name": "Get All Inventory Items",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/inventory",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "inventory"]
+						}
+					}
+				},
+				{
+					"name": "Get Inventory Item by ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/inventory/1",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "inventory", "1"]
+						}
+					}
+				},
+				{
+					"name": "Get Inventory by Product ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/inventory/product/1",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "inventory", "product", "1"]
+						}
+					}
+				},
+				{
+					"name": "Get Low Stock Items",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/inventory/low-stock",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "inventory", "low-stock"]
+						}
+					}
+				},
+				{
+					"name": "Get Out of Stock Items",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/inventory/out-of-stock",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "inventory", "out-of-stock"]
+						}
+					}
+				},
+				{
+					"name": "Create Inventory Item",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"productId\": 1,\n  \"quantityInStock\": 100,\n  \"minimumStock\": 10,\n  \"maximumStock\": 500,\n  \"reorderPoint\": 20,\n  \"location\": \"Entrepôt A - Rayon 3\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/inventory",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "inventory"]
+						}
+					}
+				},
+				{
+					"name": "Update Inventory Item",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"productId\": 1,\n  \"quantityInStock\": 150,\n  \"minimumStock\": 15,\n  \"maximumStock\": 600,\n  \"reorderPoint\": 25,\n  \"location\": \"Entrepôt A - Rayon 3\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/inventory/1",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "inventory", "1"]
+						}
+					}
+				},
+				{
+					"name": "Adjust Stock - Add",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/inventory/adjust?productId=1&quantity=50&type=RESTOCK",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "inventory", "adjust"],
+							"query": [
+								{
+									"key": "productId",
+									"value": "1"
+								},
+								{
+									"key": "quantity",
+									"value": "50"
+								},
+								{
+									"key": "type",
+									"value": "RESTOCK"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Adjust Stock - Remove",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/inventory/adjust?productId=1&quantity=10&type=SALE",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "inventory", "adjust"],
+							"query": [
+								{
+									"key": "productId",
+									"value": "1"
+								},
+								{
+									"key": "quantity",
+									"value": "10"
+								},
+								{
+									"key": "type",
+									"value": "SALE"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Adjust Stock - Damage",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/inventory/adjust?productId=1&quantity=5&type=DAMAGE",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "inventory", "adjust"],
+							"query": [
+								{
+									"key": "productId",
+									"value": "1"
+								},
+								{
+									"key": "quantity",
+									"value": "5"
+								},
+								{
+									"key": "type",
+									"value": "DAMAGE"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Delete Inventory Item",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/inventory/1",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "inventory", "1"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Customer Orders",
+			"item": [
+				{
+					"name": "Get All Orders",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/orders",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "orders"]
+						}
+					}
+				},
+				{
+					"name": "Get Order by ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/orders/1",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "orders", "1"]
+						}
+					}
+				},
+				{
+					"name": "Get Orders by Customer Email",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/orders/customer/client@example.com",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "orders", "customer", "client@example.com"]
+						}
+					}
+				},
+				{
+					"name": "Get Orders by Status - PENDING",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/orders/status/PENDING",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "orders", "status", "PENDING"]
+						}
+					}
+				},
+				{
+					"name": "Get Orders by Status - CONFIRMED",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/orders/status/CONFIRMED",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "orders", "status", "CONFIRMED"]
+						}
+					}
+				},
+				{
+					"name": "Get Orders by Status - SHIPPED",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/orders/status/SHIPPED",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "orders", "status", "SHIPPED"]
+						}
+					}
+				},
+				{
+					"name": "Get Orders by Status - DELIVERED",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/orders/status/DELIVERED",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "orders", "status", "DELIVERED"]
+						}
+					}
+				},
+				{
+					"name": "Get Orders by Status - CANCELLED",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/orders/status/CANCELLED",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "orders", "status", "CANCELLED"]
+						}
+					}
+				},
+				{
+					"name": "Create Order",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"orderNumber\": \"ORD-2024-001\",\n  \"customerName\": \"Jean Dupont\",\n  \"customerEmail\": \"jean.dupont@example.com\",\n  \"customerPhone\": \"+33612345678\",\n  \"shippingAddress\": \"10 Rue de la Paix, 75001 Paris, France\",\n  \"status\": \"PENDING\",\n  \"totalAmount\": 1799.98,\n  \"discount\": 100.00,\n  \"finalAmount\": 1699.98,\n  \"items\": [\n    {\n      \"productId\": 1,\n      \"quantity\": 2,\n      \"unitPrice\": 899.99\n    }\n  ],\n  \"notes\": \"Livraison urgente\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/orders",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "orders"]
+						}
+					}
+				},
+				{
+					"name": "Update Order",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"orderNumber\": \"ORD-2024-001\",\n  \"customerName\": \"Jean Dupont\",\n  \"customerEmail\": \"jean.dupont@example.com\",\n  \"customerPhone\": \"+33612345678\",\n  \"shippingAddress\": \"15 Avenue des Champs-Élysées, 75008 Paris, France\",\n  \"status\": \"CONFIRMED\",\n  \"totalAmount\": 1799.98,\n  \"discount\": 150.00,\n  \"finalAmount\": 1649.98,\n  \"items\": [\n    {\n      \"productId\": 1,\n      \"quantity\": 2,\n      \"unitPrice\": 899.99\n    }\n  ],\n  \"notes\": \"Adresse de livraison mise à jour\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/orders/1",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "orders", "1"]
+						}
+					}
+				},
+				{
+					"name": "Update Order Status to CONFIRMED",
+					"request": {
+						"method": "PATCH",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/orders/1/status?status=CONFIRMED",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "orders", "1", "status"],
+							"query": [
+								{
+									"key": "status",
+									"value": "CONFIRMED"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Update Order Status to SHIPPED",
+					"request": {
+						"method": "PATCH",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/orders/1/status?status=SHIPPED",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "orders", "1", "status"],
+							"query": [
+								{
+									"key": "status",
+									"value": "SHIPPED"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Update Order Status to DELIVERED",
+					"request": {
+						"method": "PATCH",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/orders/1/status?status=DELIVERED",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "orders", "1", "status"],
+							"query": [
+								{
+									"key": "status",
+									"value": "DELIVERED"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Cancel Order",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/orders/1/cancel",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "orders", "1", "cancel"]
+						}
+					}
+				},
+				{
+					"name": "Delete Order",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/orders/1",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "orders", "1"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Supply Orders",
+			"item": [
+				{
+					"name": "Get All Supply Orders",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/supply-orders",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "supply-orders"]
+						}
+					}
+				},
+				{
+					"name": "Get Supply Order by ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/supply-orders/1",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "supply-orders", "1"]
+						}
+					}
+				},
+				{
+					"name": "Get Supply Orders by Supplier",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/supply-orders/supplier/1",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "supply-orders", "supplier", "1"]
+						}
+					}
+				},
+				{
+					"name": "Get Supply Orders by Status - PENDING",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/supply-orders/status/PENDING",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "supply-orders", "status", "PENDING"]
+						}
+					}
+				},
+				{
+					"name": "Get Supply Orders by Status - CONFIRMED",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/supply-orders/status/CONFIRMED",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "supply-orders", "status", "CONFIRMED"]
+						}
+					}
+				},
+				{
+					"name": "Get Supply Orders by Status - DELIVERED",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/supply-orders/status/DELIVERED",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "supply-orders", "status", "DELIVERED"]
+						}
+					}
+				},
+				{
+					"name": "Create Supply Order",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"orderNumber\": \"SUP-2024-001\",\n  \"supplierId\": 1,\n  \"orderDate\": \"2024-12-13\",\n  \"expectedDeliveryDate\": \"2024-12-20\",\n  \"status\": \"PENDING\",\n  \"totalAmount\": 5000.00,\n  \"items\": [\n    {\n      \"productId\": 1,\n      \"quantity\": 50,\n      \"unitPrice\": 100.00\n    }\n  ],\n  \"notes\": \"Commande urgente pour réapprovisionner le stock\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/supply-orders",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "supply-orders"]
+						}
+					}
+				},
+				{
+					"name": "Update Supply Order",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"orderNumber\": \"SUP-2024-001\",\n  \"supplierId\": 1,\n  \"orderDate\": \"2024-12-13\",\n  \"expectedDeliveryDate\": \"2024-12-18\",\n  \"status\": \"CONFIRMED\",\n  \"totalAmount\": 6000.00,\n  \"items\": [\n    {\n      \"productId\": 1,\n      \"quantity\": 60,\n      \"unitPrice\": 100.00\n    }\n  ],\n  \"notes\": \"Quantité augmentée - Date de livraison avancée\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/supply-orders/1",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "supply-orders", "1"]
+						}
+					}
+				},
+				{
+					"name": "Deliver Supply Order",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/supply-orders/1/deliver?deliveryDate=2024-12-18",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "supply-orders", "1", "deliver"],
+							"query": [
+								{
+									"key": "deliveryDate",
+									"value": "2024-12-18"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Delete Supply Order",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/supply-orders/1",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "supply-orders", "1"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Health & Actuator",
+			"item": [
+				{
+					"name": "Health Check",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/actuator/health",
+							"host": ["{{baseUrl}}"],
+							"path": ["actuator", "health"]
+						}
+					}
+				},
+				{
+					"name": "Application Info",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/actuator/info",
+							"host": ["{{baseUrl}}"],
+							"path": ["actuator", "info"]
+						}
+					}
+				},
+				{
+					"name": "Metrics",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/actuator/metrics",
+							"host": ["{{baseUrl}}"],
+							"path": ["actuator", "metrics"]
+						}
+					}
+				},
+				{
+					"name": "Modulith Events",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/actuator/modulith",
+							"host": ["{{baseUrl}}"],
+							"path": ["actuator", "modulith"]
+						}
+					}
+				}
+			]
+		}
+	]
+}
+
