@@ -1,9 +1,31 @@
 import { useEffect, useState } from 'react';
 import { supplierApi } from '../../services/api';
 import type { Supplier, SupplierStatus } from '../../types';
-import Modal from '../../components/Modal';
-import { MdEdit, MdDelete } from 'react-icons/md';
-import '../Products/ProductList.css';
+import SupplierFormModal from './SupplierFormModal';
+import {
+  Box,
+  Paper,
+  Typography,
+  TextField,
+  Button,
+  Table,
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableHead,
+  TableRow,
+  IconButton,
+  Fab,
+  Chip,
+  InputAdornment,
+} from '@mui/material';
+import {
+  Edit as EditIcon,
+  Delete as DeleteIcon,
+  Add as AddIcon,
+  Search as SearchIcon,
+  Clear as ClearIcon,
+} from '@mui/icons-material';
 
 export default function SupplierList() {
   const [suppliers, setSuppliers] = useState<Supplier[]>([]);
@@ -14,16 +36,6 @@ export default function SupplierList() {
   // Modal states
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingSupplier, setEditingSupplier] = useState<Supplier | null>(null);
-  const [formData, setFormData] = useState<Supplier>({
-    name: '',
-    email: '',
-    phone: '',
-    address: '',
-    country: '',
-    contactPerson: '',
-    notes: '',
-    status: 'ACTIVE' as SupplierStatus,
-  });
 
   useEffect(() => {
     loadSuppliers();
@@ -76,56 +88,25 @@ export default function SupplierList() {
 
   const openCreateModal = () => {
     setEditingSupplier(null);
-    setFormData({
-      name: '',
-      email: '',
-      phone: '',
-      address: '',
-      country: '',
-      contactPerson: '',
-      notes: '',
-      status: 'ACTIVE' as SupplierStatus,
-    });
     setIsModalOpen(true);
   };
 
   const openEditModal = (supplier: Supplier) => {
     setEditingSupplier(supplier);
-    setFormData(supplier);
     setIsModalOpen(true);
   };
 
   const closeModal = () => {
     setIsModalOpen(false);
     setEditingSupplier(null);
-    setFormData({
-      name: '',
-      email: '',
-      phone: '',
-      address: '',
-      country: '',
-      contactPerson: '',
-      notes: '',
-      status: 'ACTIVE' as SupplierStatus,
-    });
   };
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
-    const { name, value } = e.target;
-    setFormData(prev => ({
-      ...prev,
-      [name]: value
-    }));
-  };
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    
+  const handleSubmit = async (supplier: Supplier) => {
     try {
-      if (editingSupplier) {
-        await supplierApi.update(editingSupplier.id!, formData);
+      if (editingSupplier && editingSupplier.id) {
+        await supplierApi.update(editingSupplier.id, supplier);
       } else {
-        await supplierApi.create(formData);
+        await supplierApi.create(supplier);
       }
       closeModal();
       loadSuppliers();
@@ -135,213 +116,132 @@ export default function SupplierList() {
     }
   };
 
-  const getStatusClass = (status: string) => {
+  const clearSearch = () => {
+    setSearchTerm('');
+    loadSuppliers();
+  };
+
+  const getStatusColor = (status: string): "success" | "default" | "warning" => {
     switch (status) {
-      case 'ACTIVE': return 'status-active';
-      case 'INACTIVE': return 'status-inactive';
-      case 'SUSPENDED': return 'status-suspended';
-      default: return '';
+      case 'ACTIVE': return 'success';
+      case 'INACTIVE': return 'default';
+      case 'SUSPENDED': return 'warning';
+      default: return 'default';
     }
   };
 
-  if (loading) return <div className="loading">Chargement...</div>;
-  if (error) return <div className="error">{error}</div>;
+  const getStatusLabel = (status: string): string => {
+    switch (status) {
+      case 'ACTIVE': return 'Actif';
+      case 'INACTIVE': return 'Inactif';
+      case 'SUSPENDED': return 'Suspendu';
+      default: return status;
+    }
+  };
+
+  if (loading) return <Box sx={{ textAlign: 'center', py: 4 }}><Typography>Chargement...</Typography></Box>;
+  if (error) return <Box sx={{ textAlign: 'center', py: 4, color: 'error.main' }}><Typography>{error}</Typography></Box>;
 
   return (
-    <>
-    <div className="product-list">
-      <div className="page-header">
-        <h2>Gestion des Fournisseurs</h2>
-      </div>
+    <Box>
+      <Paper sx={{ p: 3, mb: 3 }}>
+        <Typography variant="h5" gutterBottom fontWeight="bold">
+          Gestion des Fournisseurs
+        </Typography>
+        <Typography variant="body2" color="text.secondary">
+          Gérez vos fournisseurs et leurs informations de contact
+        </Typography>
+      </Paper>
 
-      <div className="filters">
-        <div className="search-box">
-          <input
-            type="text"
-            placeholder="Rechercher un fournisseur..."
-            value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
-            onKeyPress={(e) => e.key === 'Enter' && handleSearch()}
-          />
-          <button onClick={handleSearch} className="btn btn-secondary">
-            Rechercher
-          </button>
-          <button onClick={loadSuppliers} className="btn btn-secondary">
-            Réinitialiser
-          </button>
-        </div>
-      </div>
+      <Paper sx={{ p: 2, mb: 3 }}>
+        <TextField
+          fullWidth
+          placeholder="Rechercher un fournisseur..."
+          value={searchTerm}
+          onChange={(e) => setSearchTerm(e.target.value)}
+          onKeyPress={(e) => e.key === 'Enter' && handleSearch()}
+          InputProps={{
+            startAdornment: (
+              <InputAdornment position="start">
+                <SearchIcon />
+              </InputAdornment>
+            ),
+            endAdornment: searchTerm && (
+              <InputAdornment position="end">
+                <IconButton size="small" onClick={clearSearch}>
+                  <ClearIcon />
+                </IconButton>
+              </InputAdornment>
+            ),
+          }}
+        />
+      </Paper>
 
-      <div className="table-container">
-        <table>
-          <thead>
-            <tr>
-              <th>Nom</th>
-              <th>Email</th>
-              <th>Téléphone</th>
-              <th>Pays</th>
-              <th>Contact</th>
-              <th>Statut</th>
-              <th>Actions</th>
-            </tr>
-          </thead>
-          <tbody>
+      <TableContainer component={Paper}>
+        <Table>
+          <TableHead>
+            <TableRow>
+              <TableCell>Nom</TableCell>
+              <TableCell>Email</TableCell>
+              <TableCell>Téléphone</TableCell>
+              <TableCell>Pays</TableCell>
+              <TableCell>Contact</TableCell>
+              <TableCell align="center">Statut</TableCell>
+              <TableCell align="center">Actions</TableCell>
+            </TableRow>
+          </TableHead>
+          <TableBody>
             {suppliers.length === 0 ? (
-              <tr>
-                <td colSpan={7} className="no-data">Aucun fournisseur trouvé</td>
-              </tr>
+              <TableRow>
+                <TableCell colSpan={7} align="center">
+                  Aucun fournisseur trouvé
+                </TableCell>
+              </TableRow>
             ) : (
               suppliers.map((supplier) => (
-                <tr key={supplier.id}>
-                  <td><strong>{supplier.name}</strong></td>
-                  <td>{supplier.email}</td>
-                  <td>{supplier.phone}</td>
-                  <td>{supplier.country}</td>
-                  <td>{supplier.contactPerson}</td>
-                  <td>
-                    <span className={`badge ${getStatusClass(supplier.status)}`}>
-                      {supplier.status}
-                    </span>
-                  </td>
-                  <td>
-                    <div className="actions">
-                      <button onClick={() => openEditModal(supplier)} className="btn btn-sm btn-warning">
-                        <MdEdit /> Modifier
-                      </button>
-                      <button
-                        onClick={() => handleDelete(supplier.id!)}
-                        className="btn btn-sm btn-danger"
-                      >
-                        <MdDelete /> Supprimer
-                      </button>
-                    </div>
-                  </td>
-                </tr>
+                <TableRow key={supplier.id} hover>
+                  <TableCell><strong>{supplier.name}</strong></TableCell>
+                  <TableCell>{supplier.email}</TableCell>
+                  <TableCell>{supplier.phone}</TableCell>
+                  <TableCell>{supplier.country}</TableCell>
+                  <TableCell>{supplier.contactPerson || '-'}</TableCell>
+                  <TableCell align="center">
+                    <Chip 
+                      label={getStatusLabel(supplier.status)} 
+                      color={getStatusColor(supplier.status)} 
+                      size="small" 
+                    />
+                  </TableCell>
+                  <TableCell align="center">
+                    <IconButton color="warning" size="small" onClick={() => openEditModal(supplier)}>
+                      <EditIcon />
+                    </IconButton>
+                    <IconButton color="error" size="small" onClick={() => handleDelete(supplier.id!)}>
+                      <DeleteIcon />
+                    </IconButton>
+                  </TableCell>
+                </TableRow>
               ))
             )}
-          </tbody>
-        </table>
-      </div>
-    </div>
-    
-    {/* Floating Action Button */}
-    <button className="fab" onClick={openCreateModal} title="Nouveau Fournisseur">
-      +
-    </button>
+          </TableBody>
+        </Table>
+      </TableContainer>
 
-    {/* Modal de création/édition */}
-    <Modal isOpen={isModalOpen} onClose={closeModal} title={editingSupplier ? 'Modifier le Fournisseur' : 'Nouveau Fournisseur'}>
-      <form onSubmit={handleSubmit}>
-        <div className="form-grid">
-          <div className="form-group">
-            <label htmlFor="name">Nom *</label>
-            <input
-              type="text"
-              id="name"
-              name="name"
-              value={formData.name}
-              onChange={handleChange}
-              required
-            />
-          </div>
+      <Fab
+        color="primary"
+        aria-label="add"
+        sx={{ position: 'fixed', bottom: 24, right: 24 }}
+        onClick={openCreateModal}
+      >
+        <AddIcon />
+      </Fab>
 
-          <div className="form-group">
-            <label htmlFor="email">Email *</label>
-            <input
-              type="email"
-              id="email"
-              name="email"
-              value={formData.email}
-              onChange={handleChange}
-              required
-            />
-          </div>
-
-          <div className="form-group">
-            <label htmlFor="phone">Téléphone *</label>
-            <input
-              type="tel"
-              id="phone"
-              name="phone"
-              value={formData.phone}
-              onChange={handleChange}
-              required
-            />
-          </div>
-
-          <div className="form-group">
-            <label htmlFor="contactPerson">Personne de Contact *</label>
-            <input
-              type="text"
-              id="contactPerson"
-              name="contactPerson"
-              value={formData.contactPerson}
-              onChange={handleChange}
-              required
-            />
-          </div>
-
-          <div className="form-group">
-            <label htmlFor="country">Pays *</label>
-            <input
-              type="text"
-              id="country"
-              name="country"
-              value={formData.country}
-              onChange={handleChange}
-              required
-            />
-          </div>
-
-          <div className="form-group">
-            <label htmlFor="status">Statut *</label>
-            <select
-              id="status"
-              name="status"
-              value={formData.status}
-              onChange={handleChange}
-              required
-            >
-              <option value="ACTIVE">Actif</option>
-              <option value="INACTIVE">Inactif</option>
-              <option value="SUSPENDED">Suspendu</option>
-            </select>
-          </div>
-
-          <div className="form-group full-width">
-            <label htmlFor="address">Adresse *</label>
-            <textarea
-              id="address"
-              name="address"
-              value={formData.address}
-              onChange={handleChange}
-              rows={2}
-              required
-            />
-          </div>
-
-          <div className="form-group full-width">
-            <label htmlFor="notes">Notes</label>
-            <textarea
-              id="notes"
-              name="notes"
-              value={formData.notes || ''}
-              onChange={handleChange}
-              rows={3}
-            />
-          </div>
-        </div>
-
-        <div className="form-actions">
-          <button type="submit" className="btn btn-primary">
-            {editingSupplier ? 'Modifier' : 'Créer'}
-          </button>
-          <button type="button" onClick={closeModal} className="btn btn-secondary">
-            Annuler
-          </button>
-        </div>
-      </form>
-    </Modal>
-    </>
+      <SupplierFormModal
+        isOpen={isModalOpen}
+        onClose={closeModal}
+        onSubmit={handleSubmit}
+        supplier={editingSupplier}
+      />
+    </Box>
   );
 }

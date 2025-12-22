@@ -3,7 +3,6 @@ import { supplyOrderApi, supplierApi, productApi } from '../../services/api';
 import type { SupplyOrder, SupplyOrderStatus, Supplier, Product } from '../../types';
 import Modal from '../../components/Modal';
 import { MdEdit, MdLocalShipping, MdDelete, MdAdd } from 'react-icons/md';
-import '../Products/ProductList.css';
 import '../Orders/Orders.css';
 
 export default function SupplyOrderList() {

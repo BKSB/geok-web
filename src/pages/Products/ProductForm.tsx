@@ -10,6 +10,9 @@ export default function ProductForm() {
   const isEdit = !!id;
 
   const [suppliers, setSuppliers] = useState<Supplier[]>([]);
+  const [categories, setCategories] = useState<string[]>([]);
+  const [showNewCategory, setShowNewCategory] = useState(false);
+  const [newCategoryInput, setNewCategoryInput] = useState('');
   const [formData, setFormData] = useState<Product>({
     name: '',
     description: '',
@@ -23,6 +26,7 @@ export default function ProductForm() {
 
   useEffect(() => {
     loadSuppliers();
+    loadCategories();
     if (isEdit) {
       loadProduct();
     }
@@ -34,6 +38,17 @@ export default function ProductForm() {
       setSuppliers(response.data);
     } catch (err) {
       console.error('Erreur lors du chargement des fournisseurs', err);
+    }
+  };
+
+  const loadCategories = async () => {
+    try {
+      const response = await productApi.getAll();
+      const uniqueCategories = [...new Set(response.data.map(p => p.category).filter(Boolean))];
+      setCategories(uniqueCategories.sort());
+      console.log('Catégories chargées:', uniqueCategories);
+    } catch (err) {
+      console.error('Erreur lors du chargement des catégories', err);
     }
   };
 
@@ -56,6 +71,21 @@ export default function ProductForm() {
       ...prev,
       [name]: name === 'price' || name === 'supplierId' ? Number(value) : value
     }));
+  };
+
+  const handleAddNewCategory = () => {
+    if (newCategoryInput.trim() && !categories.includes(newCategoryInput.trim())) {
+      const newCategory = newCategoryInput.trim();
+      setCategories(prev => [...prev, newCategory].sort());
+      setFormData(prev => ({ ...prev, category: newCategory }));
+      setNewCategoryInput('');
+      setShowNewCategory(false);
+    }
+  };
+
+  const handleCancelNewCategory = () => {
+    setNewCategoryInput('');
+    setShowNewCategory(false);
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -130,14 +160,61 @@ export default function ProductForm() {
 
           <div className="form-group">
             <label htmlFor="category">Catégorie *</label>
-            <input
-              type="text"
-              id="category"
-              name="category"
-              value={formData.category}
-              onChange={handleChange}
-              required
-            />
+            <div className="category-input-wrapper">
+              {!showNewCategory ? (
+                <>
+                  <select
+                    id="category"
+                    name="category"
+                    value={formData.category}
+                    onChange={handleChange}
+                    required
+                  >
+                    <option value="">Sélectionner une catégorie</option>
+                    {categories.map(cat => (
+                      <option key={cat} value={cat}>
+                        {cat}
+                      </option>
+                    ))}
+                  </select>
+                  <button
+                    type="button"
+                    className="btn-add-category"
+                    onClick={() => setShowNewCategory(true)}
+                    title="Ajouter une nouvelle catégorie"
+                  >
+                    +
+                  </button>
+                </>
+              ) : (
+                <div className="new-category-input">
+                  <input
+                    type="text"
+                    placeholder="Nouvelle catégorie"
+                    value={newCategoryInput}
+                    onChange={(e) => setNewCategoryInput(e.target.value)}
+                    onKeyPress={(e) => e.key === 'Enter' && (e.preventDefault(), handleAddNewCategory())}
+                    autoFocus
+                  />
+                  <button
+                    type="button"
+                    className="btn-confirm"
+                    onClick={handleAddNewCategory}
+                    title="Confirmer"
+                  >
+                    ✓
+                  </button>
+                  <button
+                    type="button"
+                    className="btn-cancel"
+                    onClick={handleCancelNewCategory}
+                    title="Annuler"
+                  >
+                    ✕
+                  </button>
+                </div>
+              )}
+            </div>
           </div>
 
           <div className="form-group">

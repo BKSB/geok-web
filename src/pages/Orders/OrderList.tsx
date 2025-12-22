@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import { orderApi } from '../../services/api';
 import type { Order, OrderStatus } from '../../types';
 import { MdVisibility, MdCancel, MdAdd } from 'react-icons/md';
-import '../Products/ProductList.css';
 import './Orders.css';
 
 export default function OrderList() {

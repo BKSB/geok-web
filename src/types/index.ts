@@ -1,10 +1,36 @@
 // Product Types
+export interface Unit {
+  id?: string;
+  name: string;
+  description?: string;
+  quantity?: number;
+  isActive?: boolean;
+  conversionFactor?: number;
+}
+
+export interface PriceTier {
+  id?: string;
+  unit: string;
+  unitPrice: number;
+}
+
+export interface ProductPrice {
+  id?: string;
+  productId: string;
+  unit?: Unit;
+  unitId?: string;
+  unitPrice: number;
+  isActive?: boolean;
+}
+
 export interface Product {
   id?: number;
   name: string;
   description: string;
   sku: string;
   price: number;
+  unit?: string;
+  priceTiers?: PriceTier[];
   supplierId?: number;
   category: string;
   createdAt?: string;
@@ -25,7 +51,7 @@ export interface Supplier {
   phone: string;
   address: string;
   country: string;
-  contactPerson: string;
+  contactPerson?: string;
   notes?: string;
   status: SupplierStatus;
   createdAt?: string;

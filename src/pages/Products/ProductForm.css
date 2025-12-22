@@ -113,3 +113,77 @@
   padding: 2rem;
   color: #666;
 }
+
+/* Category Input */
+.category-input-wrapper {
+  display: flex;
+  gap: 0.5rem;
+  align-items: stretch;
+}
+
+.category-input-wrapper select {
+  flex: 1;
+}
+
+.btn-add-category {
+  width: 40px;
+  height: 40px;
+  background: #667eea;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 1.5rem;
+  font-weight: bold;
+  transition: background 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-add-category:hover {
+  background: #5568d3;
+}
+
+.new-category-input {
+  display: flex;
+  gap: 0.5rem;
+  flex: 1;
+}
+
+.new-category-input input {
+  flex: 1;
+}
+
+.btn-confirm,
+.btn-cancel {
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 1.2rem;
+  font-weight: bold;
+  transition: background 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-confirm {
+  background: #28a745;
+  color: white;
+}
+
+.btn-confirm:hover {
+  background: #218838;
+}
+
+.btn-cancel {
+  background: #dc3545;
+  color: white;
+}
+
+.btn-cancel:hover {
+  background: #c82333;
+}

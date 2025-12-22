@@ -7,7 +7,8 @@ import type {
   SupplyOrder,
   AdjustmentType,
   OrderStatus,
-  SupplyOrderStatus
+  SupplyOrderStatus,
+  ProductPrice,
 } from '../types';
 
 // Use relative path for proxy to work
@@ -22,14 +23,33 @@ const api = axios.create({
 
 // Product API
 export const productApi = {
-  getAll: () => api.get<Product[]>('/api/products'),
+  getAll: (page = 0, size = 10) => api.get(`/api/products?page=${page}&size=${size}`),
   getById: (id: number) => api.get<Product>(`/api/products/${id}`),
   getBySku: (sku: string) => api.get<Product>(`/api/products/sku/${sku}`),
-  getByCategory: (category: string) => api.get<Product[]>(`/api/products/category/${category}`),
-  search: (name: string) => api.get<Product[]>(`/api/products/search?name=${name}`),
+  getByCategory: (category: string, page = 0, size = 10) => api.get(`/api/products/category/${category}?page=${page}&size=${size}`),
+  search: (name: string, page = 0, size = 10) => api.get(`/api/products/search?name=${name}&page=${page}&size=${size}`),
   create: (product: Product) => api.post<Product>('/api/products', product),
   update: (id: number, product: Product) => api.put<Product>(`/api/products/${id}`, product),
   delete: (id: number) => api.delete(`/api/products/${id}`),
+};
+
+// Unit API
+export const unitApi = {
+  getAll: () => api.get('/api/units'),
+  getActive: () => api.get('/api/units?active=true'),
+  getById: (id: string) => api.get(`/api/units/${id}`),
+  create: (unit: { name: string; description?: string; isActive?: boolean; conversionFactor?: number }) => 
+    api.post('/api/units', unit),
+  update: (id: string, unit: any) => api.put(`/api/units/${id}`, unit),
+  delete: (id: string) => api.delete(`/api/units/${id}`),
+};
+
+// Product Price API
+export const productPriceApi = {
+  create: (productPrice: ProductPrice) => api.post<ProductPrice>('/api/product-prices', productPrice),
+  update: (id: string, productPrice: ProductPrice) => api.put<ProductPrice>(`/api/product-prices/${id}`, productPrice),
+  delete: (id: string) => api.delete(`/api/product-prices/${id}`),
+  getByProductId: (productId: string) => api.get<ProductPrice[]>(`/api/product-prices/product/${productId}`),
 };
 
 // Supplier API

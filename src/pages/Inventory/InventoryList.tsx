@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import { inventoryApi, productApi } from '../../services/api';
 import type { Inventory, Product } from '../../types';
 import { MdEdit, MdTune, MdAdd } from 'react-icons/md';
-import '../Products/ProductList.css';
 import './Inventory.css';
 
 export default function InventoryList() {

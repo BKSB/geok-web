@@ -1,5 +1,11 @@
 import { ReactNode } from 'react';
-import './Modal.css';
+import {
+  Dialog,
+  DialogTitle,
+  DialogContent,
+  IconButton,
+} from '@mui/material';
+import { Close as CloseIcon } from '@mui/icons-material';
 
 interface ModalProps {
   isOpen: boolean;
@@ -10,21 +16,34 @@ interface ModalProps {
 }
 
 export default function Modal({ isOpen, onClose, title, children, size = 'medium' }: ModalProps) {
-  if (!isOpen) return null;
+  const maxWidthMap = {
+    small: 'sm',
+    medium: 'md',
+    large: 'lg',
+  } as const;
 
   return (
-    <div className="modal-overlay" onClick={onClose}>
-      <div className={`modal-content modal-${size}`} onClick={(e) => e.stopPropagation()}>
-        <div className="modal-header">
-          <h2>{title}</h2>
-          <button className="modal-close" onClick={onClose}>
-            ✕
-          </button>
-        </div>
-        <div className="modal-body">
-          {children}
-        </div>
-      </div>
-    </div>
+    <Dialog
+      open={isOpen}
+      onClose={onClose}
+      maxWidth={maxWidthMap[size]}
+      fullWidth
+    >
+      <DialogTitle sx={{ m: 0, p: 2, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+        {title}
+        <IconButton
+          aria-label="close"
+          onClick={onClose}
+          sx={{
+            color: (theme) => theme.palette.grey[500],
+          }}
+        >
+          <CloseIcon />
+        </IconButton>
+      </DialogTitle>
+      <DialogContent dividers>
+        {children}
+      </DialogContent>
+    </Dialog>
   );
 }

@@ -1,8 +1,28 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { productApi, orderApi, supplyOrderApi, inventoryApi, supplierApi } from '../../services/api';
-import { MdAdd } from 'react-icons/md';
-import './Dashboard.css';
+import {
+  Box,
+  Card,
+  CardContent,
+  Typography,
+  Button,
+  Alert,
+  AlertTitle,
+  Paper,
+  Grid,
+} from '@mui/material';
+import {
+  Inventory as InventoryIcon,
+  Business as BusinessIcon,
+  ShoppingCart as ShoppingCartIcon,
+  LocalShipping as LocalShippingIcon,
+  Warning as WarningIcon,
+  TrendingDown as TrendingDownIcon,
+  HourglassEmpty as HourglassEmptyIcon,
+  Add as AddIcon,
+  Assessment as AssessmentIcon,
+} from '@mui/icons-material';
 
 export default function Dashboard() {
   const [stats, setStats] = useState({
@@ -54,130 +74,246 @@ export default function Dashboard() {
     }
   };
 
-  if (loading) return <div className="loading">Chargement...</div>;
+  if (loading) return <Box sx={{ textAlign: 'center', py: 4 }}><Typography>Chargement...</Typography></Box>;
 
   return (
-    <div className="dashboard">
-      <h2>Tableau de Bord</h2>
+    <Box>
+      <Typography variant="h4" gutterBottom fontWeight="bold" sx={{ mb: 4 }}>
+        Tableau de Bord
+      </Typography>
       
-      <div className="stats-grid">
-        <div className="stat-card primary">
-          <div className="stat-icon">📦</div>
-          <div className="stat-content">
-            <h3>{stats.totalProducts}</h3>
-            <p>Produits</p>
-          </div>
-          <Link to="/products" className="stat-link">Voir →</Link>
-        </div>
+      <Grid container spacing={3} sx={{ mb: 4 }}>
+        <Grid item xs={12} sm={6} md={3}>
+          <Card sx={{ bgcolor: 'primary.main', color: 'white', height: '100%' }}>
+            <CardContent>
+              <Box sx={{ display: 'flex', alignItems: 'center', mb: 2 }}>
+                <InventoryIcon sx={{ fontSize: 40, mr: 2 }} />
+                <Box>
+                  <Typography variant="h3" fontWeight="bold">{stats.totalProducts}</Typography>
+                  <Typography variant="body2">Produits</Typography>
+                </Box>
+              </Box>
+              <Button
+                component={Link}
+                to="/products"
+                variant="text"
+                sx={{ color: 'white', textDecoration: 'underline' }}
+              >
+                Voir →
+              </Button>
+            </CardContent>
+          </Card>
+        </Grid>
 
-        <div className="stat-card success">
-          <div className="stat-icon">🏢</div>
-          <div className="stat-content">
-            <h3>{stats.totalSuppliers}</h3>
-            <p>Fournisseurs</p>
-          </div>
-          <Link to="/suppliers" className="stat-link">Voir →</Link>
-        </div>
+        <Grid item xs={12} sm={6} md={3}>
+          <Card sx={{ bgcolor: 'success.main', color: 'white', height: '100%' }}>
+            <CardContent>
+              <Box sx={{ display: 'flex', alignItems: 'center', mb: 2 }}>
+                <BusinessIcon sx={{ fontSize: 40, mr: 2 }} />
+                <Box>
+                  <Typography variant="h3" fontWeight="bold">{stats.totalSuppliers}</Typography>
+                  <Typography variant="body2">Fournisseurs</Typography>
+                </Box>
+              </Box>
+              <Button
+                component={Link}
+                to="/suppliers"
+                variant="text"
+                sx={{ color: 'white', textDecoration: 'underline' }}
+              >
+                Voir →
+              </Button>
+            </CardContent>
+          </Card>
+        </Grid>
 
-        <div className="stat-card info">
-          <div className="stat-icon">🛒</div>
-          <div className="stat-content">
-            <h3>{stats.totalOrders}</h3>
-            <p>Commandes Client</p>
-          </div>
-          <Link to="/orders" className="stat-link">Voir →</Link>
-        </div>
+        <Grid item xs={12} sm={6} md={3}>
+          <Card sx={{ bgcolor: 'info.main', color: 'white', height: '100%' }}>
+            <CardContent>
+              <Box sx={{ display: 'flex', alignItems: 'center', mb: 2 }}>
+                <ShoppingCartIcon sx={{ fontSize: 40, mr: 2 }} />
+                <Box>
+                  <Typography variant="h3" fontWeight="bold">{stats.totalOrders}</Typography>
+                  <Typography variant="body2">Commandes Client</Typography>
+                </Box>
+              </Box>
+              <Button
+                component={Link}
+                to="/orders"
+                variant="text"
+                sx={{ color: 'white', textDecoration: 'underline' }}
+              >
+                Voir →
+              </Button>
+            </CardContent>
+          </Card>
+        </Grid>
 
-        <div className="stat-card warning">
-          <div className="stat-icon">📥</div>
-          <div className="stat-content">
-            <h3>{stats.totalSupplyOrders}</h3>
-            <p>Approvisionnements</p>
-          </div>
-          <Link to="/supply-orders" className="stat-link">Voir →</Link>
-        </div>
-      </div>
+        <Grid item xs={12} sm={6} md={3}>
+          <Card sx={{ bgcolor: 'warning.main', color: 'white', height: '100%' }}>
+            <CardContent>
+              <Box sx={{ display: 'flex', alignItems: 'center', mb: 2 }}>
+                <LocalShippingIcon sx={{ fontSize: 40, mr: 2 }} />
+                <Box>
+                  <Typography variant="h3" fontWeight="bold">{stats.totalSupplyOrders}</Typography>
+                  <Typography variant="body2">Approvisionnements</Typography>
+                </Box>
+              </Box>
+              <Button
+                component={Link}
+                to="/supply-orders"
+                variant="text"
+                sx={{ color: 'white', textDecoration: 'underline' }}
+              >
+                Voir →
+              </Button>
+            </CardContent>
+          </Card>
+        </Grid>
+      </Grid>
 
-      <div className="alerts-section">
-        <h3>Alertes</h3>
-        <div className="alerts-grid">
-          <div className={`alert-card ${stats.outOfStockItems > 0 ? 'alert-danger' : 'alert-success'}`}>
-            <div className="alert-icon">⚠️</div>
-            <div className="alert-content">
-              <h4>{stats.outOfStockItems}</h4>
-              <p>Produits en rupture de stock</p>
+      <Paper sx={{ p: 3, mb: 4 }}>
+        <Typography variant="h5" gutterBottom fontWeight="bold" sx={{ mb: 3 }}>
+          Alertes
+        </Typography>
+        <Grid container spacing={2}>
+          <Grid item xs={12} md={6}>
+            <Alert 
+              severity={stats.outOfStockItems > 0 ? 'error' : 'success'}
+              icon={<WarningIcon />}
+            >
+              <AlertTitle><strong>{stats.outOfStockItems} Produits en rupture de stock</strong></AlertTitle>
               {stats.outOfStockItems > 0 && (
-                <Link to="/inventory?filter=out" className="alert-action">
+                <Button component={Link} to="/inventory?filter=out" size="small" sx={{ mt: 1 }}>
                   Voir les produits
-                </Link>
+                </Button>
               )}
-            </div>
-          </div>
+            </Alert>
+          </Grid>
 
-          <div className={`alert-card ${stats.lowStockItems > 0 ? 'alert-warning' : 'alert-success'}`}>
-            <div className="alert-icon">📊</div>
-            <div className="alert-content">
-              <h4>{stats.lowStockItems}</h4>
-              <p>Produits en stock bas</p>
+          <Grid item xs={12} md={6}>
+            <Alert 
+              severity={stats.lowStockItems > 0 ? 'warning' : 'success'}
+              icon={<TrendingDownIcon />}
+            >
+              <AlertTitle><strong>{stats.lowStockItems} Produits en stock bas</strong></AlertTitle>
               {stats.lowStockItems > 0 && (
-                <Link to="/inventory?filter=low" className="alert-action">
+                <Button component={Link} to="/inventory?filter=low" size="small" sx={{ mt: 1 }}>
                   Voir les produits
-                </Link>
+                </Button>
               )}
-            </div>
-          </div>
+            </Alert>
+          </Grid>
 
-          <div className={`alert-card ${stats.pendingOrders > 0 ? 'alert-info' : 'alert-success'}`}>
-            <div className="alert-icon">⏳</div>
-            <div className="alert-content">
-              <h4>{stats.pendingOrders}</h4>
-              <p>Commandes en attente</p>
+          <Grid item xs={12} md={6}>
+            <Alert 
+              severity={stats.pendingOrders > 0 ? 'info' : 'success'}
+              icon={<HourglassEmptyIcon />}
+            >
+              <AlertTitle><strong>{stats.pendingOrders} Commandes en attente</strong></AlertTitle>
               {stats.pendingOrders > 0 && (
-                <Link to="/orders?status=PENDING" className="alert-action">
+                <Button component={Link} to="/orders?status=PENDING" size="small" sx={{ mt: 1 }}>
                   Traiter les commandes
-                </Link>
+                </Button>
               )}
-            </div>
-          </div>
+            </Alert>
+          </Grid>
 
-          <div className={`alert-card ${stats.pendingSupplyOrders > 0 ? 'alert-info' : 'alert-success'}`}>
-            <div className="alert-icon">📦</div>
-            <div className="alert-content">
-              <h4>{stats.pendingSupplyOrders}</h4>
-              <p>Approvisionnements en attente</p>
+          <Grid item xs={12} md={6}>
+            <Alert 
+              severity={stats.pendingSupplyOrders > 0 ? 'info' : 'success'}
+              icon={<LocalShippingIcon />}
+            >
+              <AlertTitle><strong>{stats.pendingSupplyOrders} Approvisionnements en attente</strong></AlertTitle>
               {stats.pendingSupplyOrders > 0 && (
-                <Link to="/supply-orders?status=PENDING" className="alert-action">
+                <Button component={Link} to="/supply-orders?status=PENDING" size="small" sx={{ mt: 1 }}>
                   Gérer les approvisionnements
-                </Link>
+                </Button>
               )}
-            </div>
-          </div>
-        </div>
-      </div>
+            </Alert>
+          </Grid>
+        </Grid>
+      </Paper>
 
-      <div className="quick-actions">
-        <h3>Actions Rapides</h3>
-        <div className="actions-grid">
-          <Link to="/products/new" className="action-btn">
-            <MdAdd /> Nouveau Produit
-          </Link>
-          <Link to="/suppliers/new" className="action-btn">
-            <MdAdd /> Nouveau Fournisseur
-          </Link>
-          <Link to="/orders/new" className="action-btn">
-            <MdAdd /> Nouvelle Commande
-          </Link>
-          <Link to="/supply-orders/new" className="action-btn">
-            <MdAdd /> Nouvel Approvisionnement
-          </Link>
-          <Link to="/inventory/new" className="action-btn">
-            <MdAdd /> Ajouter au Stock
-          </Link>
-          <Link to="/inventory" className="action-btn">
-            📊 Voir le Stock
-          </Link>
-        </div>
-      </div>
-    </div>
+      <Paper sx={{ p: 3 }}>
+        <Typography variant="h5" gutterBottom fontWeight="bold" sx={{ mb: 3 }}>
+          Actions Rapides
+        </Typography>
+        <Grid container spacing={2}>
+          <Grid item xs={12} sm={6} md={4}>
+            <Button
+              component={Link}
+              to="/products/new"
+              variant="outlined"
+              fullWidth
+              startIcon={<AddIcon />}
+              size="large"
+            >
+              Nouveau Produit
+            </Button>
+          </Grid>
+          <Grid item xs={12} sm={6} md={4}>
+            <Button
+              component={Link}
+              to="/suppliers/new"
+              variant="outlined"
+              fullWidth
+              startIcon={<AddIcon />}
+              size="large"
+            >
+              Nouveau Fournisseur
+            </Button>
+          </Grid>
+          <Grid item xs={12} sm={6} md={4}>
+            <Button
+              component={Link}
+              to="/orders/new"
+              variant="outlined"
+              fullWidth
+              startIcon={<AddIcon />}
+              size="large"
+            >
+              Nouvelle Commande
+            </Button>
+          </Grid>
+          <Grid item xs={12} sm={6} md={4}>
+            <Button
+              component={Link}
+              to="/supply-orders/new"
+              variant="outlined"
+              fullWidth
+              startIcon={<AddIcon />}
+              size="large"
+            >
+              Nouvel Approvisionnement
+            </Button>
+          </Grid>
+          <Grid item xs={12} sm={6} md={4}>
+            <Button
+              component={Link}
+              to="/inventory/new"
+              variant="outlined"
+              fullWidth
+              startIcon={<AddIcon />}
+              size="large"
+            >
+              Ajouter au Stock
+            </Button>
+          </Grid>
+          <Grid item xs={12} sm={6} md={4}>
+            <Button
+              component={Link}
+              to="/inventory"
+              variant="outlined"
+              fullWidth
+              startIcon={<AssessmentIcon />}
+              size="large"
+            >
+              Voir le Stock
+            </Button>
+          </Grid>
+        </Grid>
+      </Paper>
+    </Box>
   );
 }
